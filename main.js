@@ -531,7 +531,7 @@ function drawPeacock(t){const c=K,W=c.w,H=c.h;reset(c);c.clearRect(0,0,W,H);fan+
   c.strokeStyle='#ffd873';c.lineWidth=1.6;c.beginPath();c.moveTo(-6.2,-46);c.quadraticCurveTo(0,-39,6.6,-46);c.stroke();c.fillStyle='#d81e5e';c.beginPath();c.arc(.2,-40.5,2.1,0,TAU);c.fill();
   c.restore();
 }
-function bless(x,y,n,amt){burst(x,y,n,2);if(done)return;goal=Math.min(1,goal+amt);if(goal>=1){done=true;$('#bless-h').textContent='Thank you, that was beautiful';$('#bless-p').textContent='Now tell Atul and Shreya in your own words.';setTimeout(()=>{$('#toss').hidden=true;const w=$('#wish');w.href=`https://wa.me/${C.whatsapp}?text=`+encodeURIComponent('Dear Atul and Shreya, so happy for you both! Wishing you a lifetime of love and laughter.'+(to?'\n\nWith love,\n'+to:''));w.hidden=false},1200)}}
+function bless(x,y,n,amt){burst(x,y,n,2);if(done)return;goal=Math.min(1,goal+amt);if(goal>=1){done=true;$('#bless-h').textContent='Thank you, that was beautiful';$('#bless-p').textContent='Atul and Shreya are grateful for your love and blessings.'}}
 const bl=$('#bless');bl.addEventListener('pointerdown',e=>{if(e.target.closest('.btn'))return;holding={x:e.clientX,y:e.clientY,t:0};bless(e.clientX,e.clientY,14,.05)});
 addEventListener('pointermove',e=>{if(holding){holding.x=e.clientX;holding.y=e.clientY}},{passive:true});
 ['pointerup','pointercancel','blur'].forEach(n=>addEventListener(n,()=>holding=null));bl.addEventListener('contextmenu',e=>e.preventDefault());
