@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Personal invitation links</title><link rel="stylesheet" href="style.css">
+<style>body{padding:40px 20px 80px}main{max-width:40rem;margin:auto}h1{font-size:2.6rem;margin-bottom:.4em}textarea{width:100%;height:11rem;margin:18px 0;padding:14px;font:inherit;border:2px solid var(--gold);background:#04262a;color:#fff;border-radius:4px}li{display:flex;gap:18px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff22}li b{flex:1;font-weight:400}ul{padding:0;list-style:none}li a,li button{color:var(--leaf);background:none;border:0;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px 0}</style></head>
+<body><main><h1>Personal links</h1><p>Type one guest or family per line, just as you would write it on the envelope. Each link opens the invitation with their name on the doors.</p>
+<label class="sr" for="n">Guest names</label><textarea id="n" placeholder="Shri Ramesh Jain and family"></textarea><ul id="o"></ul></main>
+<script>
+const n=document.getElementById('n'),o=document.getElementById('o'),base=new URL('./',location.href).href;
+n.oninput=()=>{o.replaceChildren(...n.value.split('\n').map(s=>s.trim()).filter(Boolean).map(name=>{
+ const url=base+'?to='+encodeURIComponent(name),li=document.createElement('li'),b=document.createElement('b'),c=document.createElement('button'),a=document.createElement('a');
+ b.textContent=name;c.textContent='Copy link';c.onclick=async()=>{await navigator.clipboard.writeText(url);c.textContent='Copied'};
+ a.textContent='WhatsApp';a.target='_blank';a.rel='noopener';a.href='https://wa.me/?text='+encodeURIComponent('Dear '+name+',\n\nAtul and Shreya are getting married, and it won’t feel complete without you! Sunday, 24 January 2027, in Mandsaur.\n\nOpen your invitation: '+url+'\n\nWith love,\nThe Chattar Dalal family');
+ li.append(b,c,a);return li}))};
+</script></body></html>
