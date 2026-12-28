@@ -1,143 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atul and Shreya, 24 January 2027</title>
-<meta name="description" content="Two days, six ceremonies, and a place saved for you. Join us in Mandsaur.">
-<meta name="theme-color" content="#062f33">
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website">
-<meta property="og:title" content="You’re invited: Atul weds Shreya">
-<meta property="og:description" content="24 January 2027, Mandsaur. Tap to open the doors.">
-<!-- WhatsApp needs a full address here: replace YOUR-SITE with your Vercel address -->
-<meta property="og:image" content="https://YOUR-SITE.vercel.app/og.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 32V15Q5 9 10 9 11 4 16 1q5 3 6 8 5 0 6 6v17z' fill='%23b0124e' stroke='%23e3b04b' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Atul and Shreya, 24 January 2027</title>
+  <meta name="description" content="Two days, six ceremonies, and a place saved for you. Join us in Mandsaur.">
+  <meta name="theme-color" content="#062f33">
+  <meta name="robots" content="noindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="You’re invited: Atul weds Shreya">
+  <meta property="og:description" content="24 January 2027, Mandsaur. Tap to open the doors.">
+  <!-- WhatsApp needs a full address here: replace YOUR-SITE with your Vercel address -->
+  <meta property="og:image" content="https://YOUR-SITE.vercel.app/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 32V15Q5 9 10 9 11 4 16 1q5 3 6 8 5 0 6 6v17z' fill='%23b0124e' stroke='%23e3b04b' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="shut">
 
-<button id="sound" type="button" aria-pressed="false" aria-label="Music" hidden>
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="mute" d="M3 3l18 18"/></svg>
-</button>
-<canvas id="fx" aria-hidden="true"></canvas>
+  <button id="sound" type="button" aria-pressed="false" aria-label="Music" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5l11-2v13" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+      <path class="mute" d="M3 3l18 18" />
+    </svg>
+  </button>
+  <canvas id="fx" aria-hidden="true"></canvas>
 
-<main>
-<!-- 1. The palace -->
-<section id="walk" aria-label="Atul and Shreya">
-  <div class="stage">
-    <canvas id="deep" aria-hidden="true"></canvas>
-    <div class="depth" id="t-names">
-      <h1>Atul <span>and</span> Shreya</h1>
-      <p>are getting married, and you’re invited</p>
-    </div>
-    <div class="depth" id="t-date">
-      <p class="big">24 January 2027</p>
-      <p>Keep this Sunday for us, in Mandsaur</p>
-    </div>
-    <div id="doors" aria-hidden="true"><div class="door l"></div><div class="door r"></div></div>
-    <canvas id="front" aria-hidden="true"></canvas>
-    <div id="gate">
-      <div class="plate"><p class="om">Shri Mahaviraya Namah</p>
-      <p class="for" id="guest" hidden></p>
-      <p class="gate-names">Atul <span>weds</span> Shreya</p></div>
-      <button id="open" type="button"><span>Open the doors</span></button>
-    </div>
-    <p id="hint" aria-hidden="true">Come on in, keep scrolling</p>
-  </div>
-</section>
-
-<!-- 2. The letter -->
-<section id="letter">
-  <svg class="vine left" aria-hidden="true"></svg><svg class="vine right" aria-hidden="true"></svg>
-  <div class="col">
-    <p class="lead">Come, celebrate with us</p>
-    <p class="body">There’s a wedding in the family, and it won’t feel complete without you. With the blessings of the Panch Parmeshthi and Guru Gautam, we’re so happy to invite you to the wedding of</p>
-    <canvas id="couple" role="img" aria-label="An illustration of Atul in a cream sherwani and Shreya in a dark red bridal lehenga, holding hands in a palace window"></canvas>
-    <div id="portrait" hidden></div>
-    <div class="pair">
-      <div>
-        <h2>Atul <small>(Yash)</small></h2>
-        <p>Grandson of Nemichand and Madhubala Chattar&nbsp;Dalal</p>
-        <p>Son of Anil and Bina Chattar&nbsp;Dalal</p>
-        <p>Mandsaur, Madhya Pradesh</p>
+  <main>
+    <!-- 1. The palace -->
+    <section id="walk" aria-label="Atul and Shreya">
+      <div class="stage">
+        <canvas id="deep" aria-hidden="true"></canvas>
+        <div class="depth" id="t-names">
+          <h1>Atul <span>and</span> Shreya</h1>
+          <p>are getting married, and you’re invited</p>
+        </div>
+        <div class="depth" id="t-date">
+          <p class="big">24 January 2027</p>
+          <p>Keep this Sunday for us, in Mandsaur</p>
+        </div>
+        <div id="doors" aria-hidden="true">
+          <div class="door l"></div>
+          <div class="door r"></div>
+        </div>
+        <canvas id="front" aria-hidden="true"></canvas>
+        <div id="gate">
+          <div class="plate">
+            <p class="om">Shri Mahaviraya Namah</p>
+            <p class="for" id="guest" hidden></p>
+            <p class="gate-names">Atul <span>weds</span> Shreya</p>
+          </div>
+          <button id="open" type="button"><span>Open the doors</span></button>
+        </div>
+        <p id="hint" aria-hidden="true">Come on in, keep scrolling</p>
       </div>
-      <div>
-        <h2>Shreya</h2>
-        <p>Granddaughter of Shriman Sobhagmalji and Vimla Gundecha&nbsp;Mehta</p>
-        <p>Daughter of Shri Yogeshji and Jyoti Gundecha&nbsp;Mehta</p>
-        <p>Mandsaur, Madhya Pradesh</p>
+    </section>
+
+    <!-- 2. The letter -->
+    <section id="letter">
+      <svg class="vine left" aria-hidden="true"></svg><svg class="vine right" aria-hidden="true"></svg>
+      <div class="col">
+        <p class="lead">Come, celebrate with us</p>
+        <p class="body">There’s a wedding in the family, and it won’t feel complete without you. With the blessings of
+          the Panch Parmeshthi and Guru Gautam, we’re so happy to invite you to the wedding of</p>
+        <canvas id="couple" role="img"
+          aria-label="An illustration of Atul in a cream sherwani and Shreya in a dark red bridal lehenga, holding hands in a palace window"></canvas>
+        <div id="portrait" hidden></div>
+        <div class="pair">
+          <div>
+            <h2>Atul <small>(Yash)</small></h2>
+            <p>Grandson of Nemichand and Madhubala Chattar&nbsp;Dalal</p>
+            <p>Son of Anil and Beena Chattar&nbsp;Dalal</p>
+            <p>Mandsaur, Madhya Pradesh</p>
+          </div>
+          <div>
+            <h2>Shreya</h2>
+            <p>Granddaughter of Shriman Sobhagmalji and Vimla Gundecha&nbsp;Mehta</p>
+            <p>Daughter of Shri Yogeshji and Jyoti Gundecha&nbsp;Mehta</p>
+            <p>Mandsaur, Madhya Pradesh</p>
+          </div>
+        </div>
+        <p class="body">Two days, six ceremonies, and all our favourite people in one place. Come early, stay late, and
+          bring your blessings. The Chattar Dalal family can’t wait to see you.</p>
       </div>
-    </div>
-    <p class="body">Two days, six ceremonies, and all our favourite people in one place. Come early, stay late, and bring your blessings. The Chattar Dalal family can’t wait to see you.</p>
-  </div>
-</section>
+    </section>
 
-<!-- 3. Two days through one window -->
-<section id="days" aria-label="Wedding programme">
-  <div class="stage">
-    <canvas id="window" aria-hidden="true"></canvas>
-    <div class="say">
-      <div id="when" aria-hidden="true"><p id="day"></p><p id="time"></p></div>
-      <div id="what" aria-hidden="true"><h2 id="title"></h2><p id="note"></p></div>
-      <nav id="rail" aria-label="Ceremonies"></nav>
-    </div>
-    <ol id="plain" class="sr"></ol>
-  </div>
-</section>
+    <!-- 3. Two days through one window -->
+    <section id="days" aria-label="Wedding programme">
+      <div class="stage">
+        <canvas id="window" aria-hidden="true"></canvas>
+        <div class="say">
+          <div id="when" aria-hidden="true">
+            <p id="day"></p>
+            <p id="time"></p>
+          </div>
+          <div id="what" aria-hidden="true">
+            <h2 id="title"></h2>
+            <p id="note"></p>
+          </div>
+          <nav id="rail" aria-label="Ceremonies"></nav>
+        </div>
+        <ol id="plain" class="sr"></ol>
+      </div>
+    </section>
 
-<!-- 4. The blessing -->
-<section id="bless">
-  <canvas id="peacock" aria-hidden="true"></canvas>
-  <div class="over">
-    <h2 id="bless-h">Your blessings, please</h2>
-    <p id="bless-p" aria-live="polite">Press and hold to shower akshat on the couple, and watch the peacock open up.</p>
-  </div>
-  <div class="under">
-    <button id="toss" type="button" class="btn gold">Shower akshat</button>
-  </div>
-</section>
+    <!-- 4. The blessing -->
+    <section id="bless">
+      <canvas id="peacock" aria-hidden="true"></canvas>
+      <div class="over">
+        <h2 id="bless-h">Your blessings, please</h2>
+        <p id="bless-p" aria-live="polite">Press and hold to shower akshat on the couple, and watch the peacock open up.
+        </p>
+      </div>
+      <div class="under">
+        <button id="toss" type="button" class="btn gold">Shower akshat</button>
+      </div>
+    </section>
 
-<!-- 5. The venue -->
-<section id="venue">
-  <svg id="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-  <div class="col">
-    <h2>See you at Nakshatra Resort</h2>
-    <p class="addr">Yash Nagar, Mandsaur, Madhya Pradesh</p>
-    <p id="togo"></p>
-    <div class="acts">
-      <a class="btn gold" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Nakshatra+Resort+Yash+Nagar+Mandsaur+Madhya+Pradesh">Show me the way</a>
-      <a class="btn line" href="atul-shreya-wedding.ics" download>Save all six ceremonies to my calendar</a>
-    </div>
-  </div>
-</section>
+    <!-- 5. The venue -->
+    <section id="venue">
+      <svg id="stars" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="col">
+        <h2>See you at Nakshatra Resort</h2>
+        <p class="addr">Yash Nagar, Mandsaur, Madhya Pradesh</p>
+        <p id="togo"></p>
+        <div class="acts">
+          <a class="btn gold" target="_blank" rel="noopener"
+            href="https://www.google.com/maps/search/?api=1&query=Nakshatra+Resort+Yash+Nagar+Mandsaur+Madhya+Pradesh">Show
+            me the way</a>
+          <a class="btn line" href="atul-shreya-wedding.ics" download>Save all six ceremonies to my calendar</a>
+        </div>
+      </div>
+    </section>
 
-<!-- 6. The families -->
-<section id="family">
-  <div class="wide">
-    <div class="hosts">
-      <h2>With love, from all of us</h2>
-      <p>Nemichand and Madhubala</p><p>Anil and Bina</p><p>Abhinav and Surabhi</p><p>Mahak Chattar Dalal</p>
-    </div>
-    <div class="kin">
-      <div><h3>Waiting to welcome you</h3><p>Jyoti and Virendraji Chhingawat<br>Vandana and Mahavirji Shekhawat<br>Kusum and Ajayji Dangi<br>Pinky and Shashikantji Pitaliya</p></div>
-      <div><h3>Counting the days</h3><p>Savi, Shruti, Vaishali, Khushbu, Shanu</p></div>
-      <div><h3>Can’t wait to see you</h3><p>Rajendra, Mahavir, Rakesh, Manoj, Aman, Vaibhav and the entire Chattar Dalal family</p></div>
-      <div><h3>From the groom’s nanihal</h3><p>Shriman Shahji Indarmalji, Shrimati Chandanbala, Late Samirmalji, Amritlalji, Jhamaklalji, Lalitji, Dineshji, Pankajji, Pravinji, Namanji, Anmolji and the entire Patwa family, Ratlam</p></div>
-      <div><h3>From the bride’s family</h3><p>Shriman Shahji Sobhagmalji, Narendraji, Surendraji, Dharmendraji, Yogesh, Ankit, Ayush, Prabhav and the entire Gundecha Mehta family, Mandsaur</p></div>
-      <div><h3>Our family businesses</h3><p>Shah Nemichand Kesrimal Chattar Dalal, Sadar Bazaar, Mandsaur<br>Chattar Jewellers, Kalakhet, Mandsaur<br>Carbon Code Diamond Jewellers, Kalakhet, Mandsaur</p></div>
-    </div>
-    <div class="home">
-      <p>Nemichand Kesrimal Chattar Dalal<br>Kamal Kesari Sadan, 54, Road No. 6, near Pooja Cable, Ramtekri, Mandsaur (M.P.)</p>
-      <p class="tel"><a href="tel:+919826339776">98263 39776</a><a href="tel:+919752038050">97520 38050</a><a href="tel:+919340464379">93404 64379</a></p>
-    </div>
-    <p class="sloka">Mangalam Bhagwan Viro, Mangalam Gautam Prabhu<br>Mangalam Sthulibhadradyo, Jain Dharmostu Mangalam</p>
-  </div>
-</section>
-</main>
-<script src="config.js"></script>
-<script src="main.js"></script>
+    <!-- 6. The families -->
+    <section id="family">
+      <div class="wide">
+        <div class="hosts">
+          <h2>With love, from all of us</h2>
+          <p>Nemichand and Madhubala</p>
+          <p>Anil and Beena</p>
+          <p>Abhinav and Surabhi</p>
+          <p>Mahak Chattar Dalal</p>
+        </div>
+        <div class="kin">
+          <div>
+            <h3>Waiting to welcome you</h3>
+            <p>Jyoti and Virendraji Chhingawat<br>Vandana and Mahavirji Shekhawat<br>Kusum and Ajayji Dangi<br>Pinky and
+              Shashikantji Pitaliya</p>
+          </div>
+          <div>
+            <h3>Counting the days</h3>
+            <p>Savi, Shruti, Vaishali, Khushbu, Shanu</p>
+          </div>
+          <div>
+            <h3>Can’t wait to see you</h3>
+            <p>Rajendra, Mahavir, Rakesh, Manoj, Aman, Vaibhav and the entire Chattar Dalal family</p>
+          </div>
+          <div>
+            <h3>From the groom’s nanihal</h3>
+            <p>Shriman Shahji Indarmalji, Shrimati Chandanbala, Late Samirmalji, Amritlalji, Jhamaklalji, Lalitji,
+              Dineshji, Pankajji, Pravinji, Namanji, Anmolji and the entire Patwa family, Ratlam</p>
+          </div>
+          <div>
+            <h3>From the bride’s family</h3>
+            <p>Shriman Shahji Sobhagmalji, Narendraji, Surendraji, Dharmendraji, Yogesh, Ankit, Ayush, Prabhav and the
+              entire Gundecha Mehta family, Mandsaur</p>
+          </div>
+          <div>
+            <h3>Our family businesses</h3>
+            <p>Shah Nemichand Kesrimal Chattar Dalal, Sadar Bazaar, Mandsaur<br>Chattar Jewellers, Kalakhet,
+              Mandsaur<br>Carbon Code Diamond Jewellers, Kalakhet, Mandsaur</p>
+          </div>
+        </div>
+        <div class="home">
+          <p>Nemichand Kesrimal Chattar Dalal<br>Kamal Kesari Sadan, 54, Road No. 6, near Pooja Cable, Ramtekri,
+            Mandsaur (M.P.)</p>
+          <p class="tel"><a href="tel:+919826339776">98263 39776</a><a href="tel:+919752038050">97520 38050</a><a
+              href="tel:+919340464379">93404 64379</a></p>
+        </div>
+        <p class="sloka">Mangalam Bhagwan Viro, Mangalam Gautam Prabhu<br>Mangalam Sthulibhadradyo, Jain Dharmostu
+          Mangalam</p>
+      </div>
+    </section>
+  </main>
+  <script src="config.js"></script>
+  <script src="main.js"></script>
 </body>
+
 </html>
