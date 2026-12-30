@@ -47,8 +47,10 @@ canvas{display:block}
 #open:hover svg{animation-duration:12s}
 #open span{position:relative;width:4.6em}
 @keyframes turn{to{transform:rotate(1turn)}}
-#hint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;opacity:0;transition:opacity .8s;text-shadow:0 1px 8px #000}
+#hint{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;opacity:0;transition:opacity .8s;text-shadow:0 1px 8px #000;pointer-events:none}
 #hint.on{opacity:1}
+#hint svg{width:24px;height:24px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 6px #000);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 
 /* scalloped edges */
 #letter::before,#bless::before,#family::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;background:radial-gradient(circle at 22px 22px,var(--bg) 21px,var(--gold) 21.5px 23px,transparent 23.5px) 50% 0/44px 22px repeat-x;z-index:3;pointer-events:none}
@@ -85,7 +87,7 @@ canvas{display:block}
 #rail button::before{content:"";width:13px;height:13px;border:2px solid var(--gold);transform:rotate(45deg);transition:background .3s,scale .3s}
 #rail button[aria-current]::before{background:var(--leaf);border-color:var(--leaf);scale:1.35}
 #rail button:nth-child(4){margin-left:26px}
-.scroll-cue{font-size:.85rem;color:var(--gold);opacity:.85;letter-spacing:.04em;margin-top:2px}
+.scroll-cue{font-size:1.05rem;color:var(--gold);opacity:.95;letter-spacing:.04em;margin-top:4px}
 @media(min-width:900px) and (min-aspect-ratio:1/1){
  #days .stage{flex-direction:row}
  #window{width:54%;height:100%}
@@ -93,10 +95,10 @@ canvas{display:block}
  #time{font-size:clamp(5rem,9vw,8.5rem)}
  #what{margin-top:26px;min-height:12rem}#what p{margin-left:0;font-size:1.2rem}
  #rail{margin:14px 0 0 -14px}
- .scroll-cue{margin-top:6px}
+ .scroll-cue{font-size:1.25rem;margin-top:8px}
 }
 
-@media(max-height:700px) and (max-width:899px){.say{padding:0 14px 4px}#time{font-size:2.6rem}#what{margin-top:4px}#what h2{font-size:1.5rem}#what p{font-size:1rem;margin-top:.3em;line-height:1.35}#rail{padding-top:0}.scroll-cue{font-size:.78rem;margin-top:0}}
+@media(max-height:700px) and (max-width:899px){.say{padding:0 14px 4px}#time{font-size:2.6rem}#what{margin-top:4px}#what h2{font-size:1.5rem}#what p{font-size:1rem;margin-top:.3em;line-height:1.35}#rail{padding-top:0}.scroll-cue{font-size:.95rem;margin-top:2px}}
 
 /* bless */
 #bless{--bg:var(--rani);background:radial-gradient(circle at 50% 62%,#cf1c62,var(--rani) 45%,var(--rani-d));height:100vh;height:100svh;min-height:600px;position:relative;z-index:2;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y;cursor:grab;overflow:clip;overflow-clip-margin:24px}
@@ -130,4 +132,4 @@ canvas{display:block}
 .tel{display:flex;flex-wrap:wrap;gap:4px 26px}.tel a{color:var(--leaf);padding:8px 0;text-underline-offset:5px}
 .sloka{margin-top:56px;text-align:center;color:var(--gold)}
 @media(min-width:760px){.home{grid-template-columns:1fr auto;align-items:end}}
-@media(prefers-reduced-motion:reduce){#open svg{animation:none}.door{transition-duration:.01s}}
+@media(prefers-reduced-motion:reduce){#open svg,#hint svg{animation:none}.door{transition-duration:.01s}}
