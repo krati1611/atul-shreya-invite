@@ -423,7 +423,8 @@ function drawPair(c,t){
 }
 
 /* ── the couple, in a window that opens as you reach it ─── */
-const elC=$('#couple');let Q,rv=0,mxS=0,myS=0;
+const elC=$('#couple'),lids=new Image();if(C.media.cutout==='media/couple-cutout.png')lids.src='media/couple-lids.png';
+let Q,rv=0,mxS=0,myS=0;
 const DUSK=['#0f7f86','#f0a08c','#ffdca0','#0b565a',.5,.36,0];
 const DRIFT=Array.from({length:22},()=>({x:rnd(),y:rnd(),v:.025+rnd()*.04,r:.012+rnd()*.013,p:rnd()*6,c:PETAL[rnd()*4|0]}));
 function petal(c,x,y,r,a,col){c.save();c.translate(x,y);c.rotate(a);c.scale(1,.5+.5*Math.abs(Math.sin(a*1.7)));c.fillStyle=col;c.beginPath();c.moveTo(0,r);c.bezierCurveTo(r*1.3,r*.2,r*.6,-r,0,-r*.6);c.bezierCurveTo(-r*.6,-r,-r*1.3,r*.2,0,r);c.fill();c.restore()}
@@ -452,7 +453,51 @@ function drawCouple(t){
   [-.84,-.66,.66,.84].forEach((q,i)=>{const n=[15,10,10,15][i];for(let j=0;j<n;j++){const s=Math.sin(t*1.1+i*1.4)*j*u*.28;c.drawImage(MG[(i+j)%2],cx+q*hw-u*5.5+s-px*u*2,top+u*34+j*u*8.2,u*11,u*11)}});
   // near: Atul and Shreya
   c.save();c.globalAlpha=smooth(.1,.4,rv);
-  if(ready){const w=hw*2.1*(1+(calm?0:.006*Math.sin(t*1.1))),h=w*im.naturalHeight/im.naturalWidth;c.drawImage(im,cx-w/2+px*u*5,base-h+u*7+(1-o)*h*.35+py*u*3,w,h)}
+  if(ready){
+    const since=NOW-joy,happy=since<2.2,hop=happy&&!calm?Math.abs(Math.sin(since*5.2))*5*Math.exp(-since*.9)*u:0;
+    const wink=o=>{const q=(t+o)%4.3;return calm||q>.22?1:Math.abs(q-.11)/.11};
+    const w=hw*2.1*(1+(calm?0:.006*Math.sin(t*1.1))),h=w*im.naturalHeight/im.naturalWidth;
+    const x0=cx-w/2+px*u*5,y0=base-h+u*7+(1-o)*h*.35+py*u*3-hop,sx=w/780,sy=h/702;
+    c.drawImage(im,x0,y0,w,h);
+    if(lids.naturalWidth){
+      const eyes=[[257,138,16,9.5,0,0],[323,142,15,9.5,0,0],[439,180,17,10.5,-1,1],[503,177,17,10.5,1,1]];
+      if(happy){
+        const f=since<1.8?1:clamp((2.2-since)/.4);
+        c.save();c.globalAlpha*=f;
+        c.drawImage(lids,x0+225*sx,y0+115*sy,315*sx,85*sy);
+        for(const [bx,by] of[[244,164],[338,167],[425,198],[517,198]]){
+          const rg=c.createRadialGradient(x0+bx*sx,y0+by*sy,0,x0+bx*sx,y0+by*sy,18*sx);
+          rg.addColorStop(0,'rgba(232,74,88,.28)');rg.addColorStop(1,'rgba(232,74,88,0)');
+          c.fillStyle=rg;c.fillRect(x0+(bx-18)*sx,y0+(by-18)*sy,36*sx,36*sy);
+        }
+        c.strokeStyle='#2b130d';c.lineWidth=2.6*sx;c.lineCap='round';
+        for(const [ex,ey,rx,ry,lash] of eyes){
+          c.beginPath();c.ellipse(x0+ex*sx,y0+(ey+3)*sy,rx*sx,ry*sy,0,Math.PI*1.12,Math.PI*1.88);c.stroke();
+          if(lash){c.lineWidth=1.8*sx;c.beginPath();c.moveTo(x0+(ex+lash*rx*.93)*sx,y0+(ey-.9)*sy);c.lineTo(x0+(ex+lash*(rx+4.5))*sx,y0+(ey-4.5)*sy);c.stroke();c.lineWidth=2.6*sx}
+        }
+        c.restore();
+      }else{
+        const bA=1-wink(0),bS=1-wink(1.6);
+        for(const [sh,bx,by,bw,bh,ox,sub] of[[bA,225,118,129,40,0,eyes.slice(0,2)],[bS,408,155,132,44,183,eyes.slice(2,4)]]){
+          if(sh<.02)continue;
+          c.save();c.beginPath();c.rect(x0+bx*sx,y0+by*sy,bw*sx,bh*sh*sy);c.clip();
+          c.drawImage(lids,ox,0,bw,85,x0+bx*sx,y0+115*sy,bw*sx,85*sy);
+          c.restore();
+          c.save();c.globalAlpha*=smooth(.25,.9,sh);c.strokeStyle='#2b130d';c.lineWidth=2.3*sx;c.lineCap='round';
+          for(const [ex,ey,rx,ry] of sub){
+            c.beginPath();c.ellipse(x0+ex*sx,y0+(ey-ry*.55+ry*.9*sh)*sy,rx*sx,ry*.45*sy,0,Math.PI*.12,Math.PI*.88);c.stroke();
+          }
+          c.restore();
+        }
+      }
+    }
+    const N=happy?6:2;
+    for(let i=0;i<N;i++){
+      const q=((happy?since*.55:t*.2)+i/N)%1,hx=cx+px*u*4+Math.sin(i*2.4+t*.9)*(happy?30:8)*u,hy=y0+(24-q*42)*sy;
+      c.globalAlpha=Math.sin(q*Math.PI)*.95;heart(c,hx,hy,(3.8+2.4*q)*u,i%2?'#ffdf8f':'#e2264a');
+    }
+    c.globalAlpha=1;
+  }
   else{const k=u*1.13;c.translate(cx+px*u*4,base+u*2+(1-o)*u*50+py*u*3);c.scale(k,k);drawPair(c,t)}
   c.restore();
   fall(12,22,1.25);

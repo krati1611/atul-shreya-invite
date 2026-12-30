@@ -8,7 +8,7 @@
 window.INVITE = {
   media: {
     courtyard: '',   // what guests see as they walk out of the last arch (portrait or landscape)
-    cutout:    '',   // your own illustration of the couple, transparent PNG or WebP. Empty = the drawn, animated couple
+    cutout:    'media/couple-cutout.png',   // your own illustration of the couple, transparent PNG or WebP. Empty = the drawn, animated couple
     couple:    '',   // fill this to replace that window with a plain photo or video
     ganpati:   '',   // the six windows (portrait 3:4 works best)
     haldi:     '',
